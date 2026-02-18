@@ -1,25 +1,39 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+import { Cormorant_Garamond } from "next/font/google";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-serif",
+});
+
+
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "My portfolio",
+  title: "Meaza Efrem | Fullstack Developer",
+  description:
+    "Fullstack Developer student focused on JavaScript. Building user-friendly web experiences with clean structure and meaningful impact.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="sv">
-<body className="min-h-dvh">
+      <body
+  className={`${cormorant.variable} min-h-screen bg-(--bg) text-(--text)`}
+>
 
         <Header />
-        <main>{children}</main>
-        <Footer />
+
+        {/* Scroll container */}
+        <main className="page-scroll">
+          {children}
+        </main>
       </body>
     </html>
   );

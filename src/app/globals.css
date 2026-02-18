@@ -2,46 +2,67 @@
 
 /* === Soft Sage Theme === */
 :root {
-  --bg: #f4f5f2;              /* very soft warm gray */
-  --card: #ffffff;           /* clean paper */
-  --text: #1c1f1d;            /* near-black, softer than pure black */
-  --muted: #6b7280;           /* calm gray text */
+  --bg: #f4f5f2;
+  --card: #ffffff;
+  --text: #1c1f1d;
+  --muted: #6b7280;
   --border: rgba(28, 31, 29, 0.10);
 
-  /* accent */
-  --accent: #5f7c6b;          /* sage green */
+  --accent: #5f7c6b;
   --accent-soft: rgba(95, 124, 107, 0.14);
 }
 
+/* Base */
 html,
 body {
   background: var(--bg);
   color: var(--text);
+  height: 100%;
 }
 
 /* Safety: prevent invisible text */
 body * {
   color: inherit;
+  font-family: system-ui, sans-serif;
 }
 
-
+/* Smooth scroll */
 html {
   scroll-behavior: smooth;
 }
 
+/* ========================= */
+/* Scroll System (Improved)  */
+/* ========================= */
+
 .page-scroll {
-  height: 100vh;
+  min-height: 100vh;
   overflow-y: auto;
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity; /* mindre aggressiv än mandatory */
 }
 
-/* varje sektion tar över skärmen */
+/* Full screen sections */
 .snap-section {
-  height: 100vh;
+  min-height: 100vh;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  overflow: hidden;          /* <- viktigt */
-  position: relative;        /* <- viktigt */
+
+  display: flex;
+  align-items: center;      /* vertikal centrering */
+  justify-content: center;  /* horisontell centrering */
+
+  padding-top: 80px;        /* lite luft från header */
+  padding-bottom: 40px;     /* balanserar nedre spacing */
 }
 
 
+/* Footer friendly */
+.footer-section {
+  min-height: 60vh;            /* cinematic outro */
+  display: flex;
+  align-items: center;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif), Georgia, serif;
+}

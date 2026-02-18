@@ -1,168 +1,177 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
 import { projects } from "@/content/projects";
-import { ChevronLeft, ChevronRight, Github, ArrowUpRight } from "lucide-react";
+import { Github, ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
 export default function ProjectsSection() {
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
 
-  const items = useMemo(() => projects, []);
-  const total = items.length;
+  const total = projects.length;
+  const project = projects[index];
 
-  const prev = () => setIndex((i) => (i - 1 + total) % total);
-  const next = () => setIndex((i) => (i + 1) % total);
+  const go = (i: number) => {
+    setDirection(i > index ? 1 : -1);
+    setIndex(i);
+  };
 
-  const project = items[index];
+  const next = () => go((index + 1) % total);
+  const prev = () => go((index - 1 + total) % total);
+
+  const variants = {
+    enter: (d: number) => ({ opacity: 0, y: d * 20 }),
+    center: { opacity: 1, y: 0 },
+    exit: (d: number) => ({ opacity: 0, y: d * -20 }),
+  };
 
   return (
-    <div className="h-full flex items-center">
+    <section className="w-full">
       <Container>
-        <div className="w-full">
-          {/* Header */}
-          <div className="mb-10 text-center">
-            <div className="text-sm font-semibold tracking-wide text-(--accent)">
-              PROJECTS
-            </div>
-            <div className="mx-auto mt-3 h-0.5 w-10 rounded-full bg-(--accent)" />
-            <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-(--text) sm:text-4xl">
+        <div className="mx-auto max-w-5xl px-6 w-full flex flex-col justify-center">
+
+          {/* HEADER */}
+          <div className="mb-10">
+            <p className="text-[11px] font-semibold tracking-[0.25em] uppercase text-(--accent) mb-3">
               Selected work
-            </h2>
-            <p className="mt-3 text-(--muted)">
-              One project at a time — swipe or use arrows.
             </p>
+
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <h2 className="text-4xl sm:text-5xl font-light tracking-tight text-(--text)">
+                Projects
+              </h2>
+
+              <p className="text-sm text-(--muted) leading-relaxed max-w-55 sm:text-right">
+                School & personal work from my Fullstack studies.
+              </p>
+            </div>
+
+            <div className="mt-6 h-px w-full bg-(--accent-soft)" />
           </div>
 
-          {/* Slider */}
-          <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-(--card) ring-1 ring-(--border) shadow-sm">
-            <div className="grid gap-0 lg:grid-cols-[1.2fr_0.8fr]">
-              {/* Image */}
-              <div className="relative aspect-16/10 lg:aspect-auto lg:h-105">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={project.title}
-                    initial={{ opacity: 0, x: 18 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -18 }}
-                    transition={{ duration: 0.35, ease: "easeOut" }}
-                    className="absolute inset-0"
-                  >
-                    <Link
-                      href={project.live}
-                      target="_blank"
-                      className="group block h-full w-full"
-                      aria-label={`Open live: ${project.title}`}
-                    >
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 1024px) 100vw, 60vw"
-                      />
+          {/* SLIDE */}
+          <div className="relative min-h-95">
+            <AnimatePresence mode="wait" custom={direction}>
+              <motion.div
+                key={project.title}
+                custom={direction}
+                variants={variants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.4 }}
+                className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center border-l-2 border-(--accent-soft) pl-6"
+              >
+                {/* IMAGE */}
+                <Link
+                  href={project.live}
+                  target="_blank"
+                  className="group relative block aspect-4/3 max-h-80 overflow-hidden rounded-xl bg-(--card) ring-1 ring-(--border) hover:ring-(--accent) transition"
+                >
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </Link>
 
-                      {/* subtle hover */}
-                      <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/4" />
+                {/* CONTENT */}
+                <div className="flex flex-col gap-6">
 
-                      <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-(--card)/90 px-3 py-1 text-xs font-semibold text-(--text) ring-1 ring-(--border) backdrop-blur">
-                        Open live <ArrowUpRight size={14} />
-                      </div>
-                    </Link>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+                  <span className="text-[11px] font-medium tracking-[0.2em] text-(--muted)">
+                    {String(index + 1).padStart(2, "0")} —{" "}
+                    {String(total).padStart(2, "0")}
+                  </span>
 
-              {/* Content */}
-              <div className="flex flex-col justify-between p-6 lg:h-105">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={project.title + "-text"}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.25, ease: "easeOut" }}
-                  >
-                    <div className="text-sm font-semibold tracking-wide text-(--muted)">
-                      {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-                    </div>
-
-                    <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-(--text)">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-2xl sm:text-3xl font-light tracking-tight text-(--text)">
                       {project.title}
                     </h3>
 
-                    <p className="mt-3 text-(--muted) leading-7">
-                      {/*{project.description} */}
-                    </p>
-
-                    <div className="mt-5 text-sm text-(--muted)">
-                      <span className="font-semibold text-(--text)">Tools:</span>{" "}
-                      {project.tools.join(" · ")}
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-
-                <div className="mt-6 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <Link
-                      href={project.repo}
-                      target="_blank"
-                      className="inline-flex items-center gap-2 rounded-full bg-(--bg) px-4 py-2 text-sm font-semibold text-(--text) ring-1 ring-(--border) hover:ring-(--accent) transition"
-                    >
-                      <Github size={16} />
-                      GitHub
-                    </Link>
-
-                    <Link
-                      href={project.live}
-                      target="_blank"
-                      className="inline-flex items-center gap-2 rounded-full bg-(--accent) px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition"
-                    >
-                      Live <ArrowUpRight size={16} />
-                    </Link>
+                    {project.repo && (
+                      <Link
+                        href={project.repo}
+                        target="_blank"
+                        className="text-(--muted) hover:text-(--accent) transition"
+                      >
+                        <Github size={18} />
+                      </Link>
+                    )}
                   </div>
 
-                  {/* arrows */}
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={prev}
-                      aria-label="Previous project"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-(--bg) ring-1 ring-(--border) text-(--text) hover:ring-(--accent) transition"
-                    >
-                      <ChevronLeft size={18} />
-                    </button>
-                    <button
-                      onClick={next}
-                      aria-label="Next project"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-(--bg) ring-1 ring-(--border) text-(--text) hover:ring-(--accent) transition"
-                    >
-                      <ChevronRight size={18} />
-                    </button>
+                  <div className="h-px bg-(--border)" />
+
+                  <p className="text-sm leading-[1.8] text-(--muted)">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2">
+                    {project.tools.map((tool: string) => (
+                      <span
+                        key={tool}
+                        className="rounded-full border border-(--border) px-3 py-1 text-[11px] text-(--muted) hover:border-(--accent) transition"
+                      >
+                        {tool}
+                      </span>
+                    ))}
                   </div>
+
+                  <Link
+                    href={project.live}
+                    target="_blank"
+                    className="inline-flex w-fit items-center gap-2 text-sm font-medium text-(--accent) hover:opacity-80 transition"
+                  >
+                    View live <ArrowUpRight size={13} />
+                  </Link>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
-          {/* Dots */}
-          <div className="mt-6 flex items-center justify-center gap-2">
-            {items.map((_, i) => (
+          {/* NAV */}
+          <div className="mt-8 flex items-center justify-between">
+
+            {/* dots */}
+            <div className="flex items-center gap-2">
+              {Array.from({ length: total }).map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => go(i)}
+                  className={`rounded-full transition-all duration-300 ${
+                    i === index
+                      ? "h-1.5 w-5 bg-(--accent)"
+                      : "h-1.5 w-1.5 bg-(--border) hover:bg-(--accent-soft)"
+                  }`}
+                />
+              ))}
+            </div>
+
+            {/* arrows */}
+            <div className="flex items-center gap-3">
               <button
-                key={i}
-                onClick={() => setIndex(i)}
-                aria-label={`Go to project ${i + 1}`}
-                className={[
-                  "h-2.5 rounded-full transition-all",
-                  i === index ? "w-8 bg-(--accent)" : "w-2.5 bg-(--border) hover:bg-(--muted)",
-                ].join(" ")}
-              />
-            ))}
+                onClick={prev}
+                className="h-8 w-8 rounded-full border border-(--border) flex items-center justify-center text-(--muted) hover:border-(--accent) hover:text-(--accent) transition"
+              >
+                ‹
+              </button>
+
+              <button
+                onClick={next}
+                className="h-8 w-8 rounded-full border border-(--border) flex items-center justify-center text-(--muted) hover:border-(--accent) hover:text-(--accent) transition"
+              >
+                ›
+              </button>
+            </div>
+
           </div>
+
         </div>
       </Container>
-    </div>
+    </section>
   );
 }

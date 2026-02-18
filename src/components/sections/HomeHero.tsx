@@ -2,13 +2,7 @@
 
 import Image from "next/image";
 import Container from "@/components/layout/Container";
-import {
-  Github,
-  Linkedin,
-  Mail,
-  Phone,
-  MapPin,
-} from "lucide-react";
+import { Github, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function HomeHero() {
@@ -17,204 +11,131 @@ export default function HomeHero() {
   };
 
   return (
-    <section className="h-full w-full flex items-center">
-
+    <section className="w-full py-20 md:py-28 lg:min-h-screen lg:flex lg:items-center">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[380px_1fr] lg:items-stretch">
+        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+          <div className="grid gap-14 lg:grid-cols-[300px_1fr] lg:items-center lg:gap-20">
 
-          {/* CONTACT CARD */}
-          <motion.aside
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="lg:h-full"
-          >
-            <div
-              className="
-                group relative h-full rounded-[28px]
-                bg-(--card) p-6
-                ring-1 ring-(--border)
-                shadow-[0_20px_60px_rgba(0,0,0,0.12)]
-                transition-all duration-300
-                hover:-translate-y-1 hover:shadow-[0_28px_90px_rgba(0,0,0,0.16)]
-              "
+            {/* ───────── CONTACT CARD ───────── */}
+            <motion.aside
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
             >
-              <div className="flex h-full flex-col">
+              <div className="rounded-2xl border border-(--border) bg-(--card) p-7 shadow-[0_4px_32px_rgba(0,0,0,0.05)]">
 
                 {/* Avatar */}
                 <div className="flex flex-col items-center text-center">
-                  <div
-                    className="
-                      relative h-36 w-36 rounded-full p-1
-                      bg-(--card)
-                      ring-1 ring-(--border)
-                      shadow-[0_12px_30px_rgba(0,0,0,0.18)]
-                      transition-transform duration-300
-                      group-hover:scale-[1.03]
-                    "
-                  >
-                    <div className="relative h-full w-full overflow-hidden rounded-full">
-                      <Image
-                        src="/images/meaza.png"
-                        alt="Meaza Efrem"
-                        fill
-                        className="object-cover"
-                        priority
-                      />
-                    </div>
+                  <div className="relative h-24 w-24 overflow-hidden rounded-full ring-1 ring-(--border)">
+                    <Image
+                      src="/images/meaza.png"
+                      alt="Meaza Efrem"
+                      fill
+                      className="object-cover"
+                      priority
+                    />
                   </div>
 
-                  <h2 className="mt-5 text-2xl font-extrabold tracking-tight text-(--text)">
+                  <h2 className="mt-5 text-2xl font-light tracking-tight">
                     Meaza Efrem
                   </h2>
 
-                  <span
-                    className="
-                      mt-2 inline-flex items-center rounded-full
-                      bg-(--accent-soft)
-                      px-3 py-1 text-xs font-semibold tracking-wide
-                      text-(--accent)
-                    "
-                  >
-                    Fullstack Developer
-                  </span>
+                  <p className="mt-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase text-(--muted)">
+                    Fullstack Developer Student
+                  </p>
 
                   {/* Socials */}
-                  <div className="mt-6 flex gap-3">
-                    <SocialLink href="https://github.com/Meazajao">
-                      <Github size={18} />
-                    </SocialLink>
-                    <SocialLink href="https://www.linkedin.com/in/meaza-efrem-403863388/">
-                      <Linkedin size={18} />
-                    </SocialLink>
-                    <SocialLink href="mailto:Meaza.efrem@gmail.com">
-                      <Mail size={18} />
-                    </SocialLink>
+                  <div className="mt-6 flex gap-2.5">
+                    {[
+                      { href: "https://github.com/Meazajao", icon: <Github size={15} /> },
+                      { href: "https://www.linkedin.com/in/meaza-efrem-403863388/", icon: <Linkedin size={15} /> },
+                      { href: "mailto:Meaza.efrem@gmail.com", icon: <Mail size={15} /> },
+                    ].map(({ href, icon }) => (
+                      <a
+                        key={href}
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-(--border) text-(--muted) hover:text-(--accent) hover:border-(--accent) transition-all duration-200"
+                      >
+                        {icon}
+                      </a>
+                    ))}
                   </div>
                 </div>
 
                 {/* Divider */}
-                <div className="my-7 h-px w-full bg-(--border)" />
+                <div className="my-7 h-px bg-(--border)" />
 
-                {/* Contact info */}
-                <div className="space-y-3 lg:mt-auto">
-                  <ContactRow
-                    icon={<Phone size={16} />}
-                    label="Call"
-                    value="0762794891"
-                    href="tel:0762794891"
-                  />
-                  <ContactRow
-                    icon={<Mail size={16} />}
-                    label="Email"
-                    value="Meaza.efrem@gmail.com"
-                    href="mailto:Meaza.efrem@gmail.com"
-                  />
-                  <ContactRow
-                    icon={<MapPin size={16} />}
-                    label="Location"
-                    value="Stockholm"
-                  />
+                {/* Contact rows */}
+                <div className="space-y-2.5">
+                  <ContactRow icon={<Phone size={13} />} label="Phone" value="0762794891" href="tel:0762794891" />
+                  <ContactRow icon={<Mail size={13} />} label="Email" value="Meaza.efrem@gmail.com" href="mailto:Meaza.efrem@gmail.com" />
+                  <ContactRow icon={<MapPin size={13} />} label="Location" value="Stockholm" />
                 </div>
 
-                <p className="mt-6 text-center text-xs text-(--muted)">
-                  Open to new opportunities and collaborations.
-                </p>
+                {/* Status */}
+                <div className="mt-7 flex items-center justify-center gap-2">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-(--accent) opacity-40" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-(--accent)" />
+                  </span>
+                  <span className="text-[11px] text-(--muted) tracking-wide">
+                    Open to opportunities
+                  </span>
+                </div>
+
               </div>
-            </div>
-          </motion.aside>
+            </motion.aside>
 
-          {/* HERO TEXT */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-            className="flex lg:h-full"
-          >
-            <div className="flex flex-col justify-center">
-              <span className="text-sm font-semibold tracking-wide text-(--accent)">
-                INTRODUCTION
-              </span>
-
-              <div className="mt-3 h-1 w-12 rounded-full bg-(--accent)" />
-
-              <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-(--text) sm:text-5xl">
-                I build modern web experiences
-                <br />
-                with focus on clarity and quality.
-              </h1>
-
-              <p className="mt-6 max-w-xl text-base leading-8 text-(--muted)">
-                I’m Meaza, a fullstack developer based in Stockholm.
-                I enjoy building thoughtful web applications — from clean
-                interfaces to reliable, well-structured code.
+            {/* ───────── HERO TEXT ───────── */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+            >
+              <p className="text-[11px] font-semibold tracking-[0.25em] uppercase text-(--accent) mb-6">
+                Introduction
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <button
-                  onClick={() => scrollTo("projects")}
-                  className="
-                    inline-flex items-center justify-center rounded-full
-                    bg-(--accent)
-                    px-6 py-3 text-sm font-semibold text-white
-                    shadow-md
-                    transition-all duration-200
-                    hover:-translate-y-0.5 hover:opacity-90
-                  "
-                >
-                  Projects
-                </button>
+              <h1 className="text-5xl sm:text-6xl font-light tracking-tight leading-[1.1]">
+                Hi, I'm Meaza —
+                <br />
+                <span className="italic text-(--accent)">
+                  Fullstack Developer
+                </span>
+                <br />
+                focused on JavaScript.
+              </h1>
+
+              <div className="mt-8 h-px w-12 bg-(--accent)" />
+
+              <p className="mt-8 text-sm leading-[1.9] text-(--muted) max-w-md">
+                I'm a Fullstack Developer student based in Stockholm, driven to
+                continuously improve and contribute meaningfully to a team.
+                I want to build clean, intuitive web experiences that create real value.
+              </p>
+
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
 
                 <button
                   onClick={() => scrollTo("about")}
-                  className="
-                    inline-flex items-center justify-center rounded-full
-                    bg-(--card)
-                    px-6 py-3 text-sm font-semibold text-(--text)
-                    ring-1 ring-(--border)
-                    transition-all duration-200
-                    hover:-translate-y-0.5 hover:ring-(--accent)
-                  "
+                  className="inline-flex items-center justify-center rounded-full border border-(--border) bg-(--card) px-7 py-3 text-sm font-medium text-(--text) hover:border-(--accent) transition-all duration-200"
                 >
-                  About / Contact
+                  Resume
                 </button>
               </div>
-            </div>
-          </motion.div>
+
+            </motion.div>
+          </div>
         </div>
       </Container>
     </section>
   );
 }
 
-/* ---------- helpers ---------- */
 
-function SocialLink({
-  href,
-  children,
-}: {
-  href: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="
-        inline-flex h-11 w-11 items-center justify-center rounded-full
-        bg-(--card)
-        ring-1 ring-(--border)
-        text-(--text)
-        shadow-sm
-        transition-all duration-200
-        hover:-translate-y-0.5 hover:text-(--accent)
-      "
-    >
-      {children}
-    </a>
-  );
-}
+/* ───────── Helper ───────── */
 
 function ContactRow({
   icon,
@@ -227,41 +148,29 @@ function ContactRow({
   value: string;
   href?: string;
 }) {
-  const inner = (
-    <div className="flex items-center gap-4">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-(--accent-soft) text-(--accent)">
+  const content = (
+    <div className="flex items-center gap-3">
+      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-(--accent-soft) text-(--accent)">
         {icon}
       </span>
       <div>
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-(--muted)">
+        <div className="text-[10px] font-semibold uppercase tracking-wider text-(--muted) mb-0.5">
           {label}
         </div>
-        <div className="text-sm font-semibold text-(--text)">
+        <div className="text-xs font-medium">
           {value}
         </div>
       </div>
     </div>
   );
 
-  if (!href) {
-    return (
-      <div className="rounded-2xl bg-(--card) p-4 ring-1 ring-(--border)">
-        {inner}
-      </div>
-    );
-  }
-
-  return (
-    <a
-      href={href}
-      className="
-        block rounded-2xl bg-(--card) p-4
-        ring-1 ring-(--border)
-        transition-all duration-200
-        hover:-translate-y-0.5 hover:ring-(--accent)
-      "
-    >
-      {inner}
+  return href ? (
+    <a href={href} className="block rounded-xl px-3 py-2.5 hover:bg-(--accent-soft) transition">
+      {content}
     </a>
+  ) : (
+    <div className="block rounded-xl px-3 py-2.5">
+      {content}
+    </div>
   );
 }

@@ -1,60 +1,91 @@
+import Image from "next/image";
 import Container from "@/components/layout/Container";
 
 export default function AboutContactSection() {
   return (
-    <div className="h-full flex items-center">
+    <div className="h-full flex items-center py-24">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div>
-            <div className="text-sm font-semibold tracking-wide text-(--accent)">
-              ABOUT / CONTACT
-            </div>
-            <div className="mt-3 h-0.5 w-10 rounded-full bg-(--accent)" />
+        <div className="mx-auto max-w-5xl">
 
-            <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-(--text)">
-              A little more about me
-            </h2>
+          <div className="grid gap-20 lg:grid-cols-2 lg:items-center">
 
-            <p className="mt-4 leading-7 text-(--muted)">
-              I’m a fullstack developer based in Stockholm. I care about clean UI,
-              accessibility and building products that feel calm and reliable.
-            </p>
-          </div>
+            {/* LEFT — Text */}
+            <div className="space-y-10">
 
-          <div className="rounded-3xl bg-(--card) p-7 ring-1 ring-(--border) shadow-sm">
-            <div className="text-sm font-semibold tracking-wide text-(--muted)">
-              CONTACT
-            </div>
+              {/* Label */}
+              <div className="flex items-center gap-3">
+                <div className="h-px w-8 bg-(--accent)" />
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-(--accent)">
+                  About
+                </span>
+              </div>
 
-            <div className="mt-5 space-y-3">
-              <a
-                href="mailto:Meaza.efrem@gmail.com"
-                className="block rounded-2xl bg-(--bg)/60 p-4 ring-1 ring-(--border) transition hover:ring-(--accent)"
-              >
-                <div className="text-xs font-semibold text-(--muted)">EMAIL</div>
-                <div className="mt-1 font-semibold text-(--text)">
-                  Meaza.efrem@gmail.com
-                </div>
-              </a>
+              {/* Heading */}
+              <h2 className="text-4xl font-bold leading-[1.15] tracking-tight text-(--text)">
+                Focused on growth<br />
+                and meaningful<br />
+                contribution
+              </h2>
 
-              <a
-                href="tel:0762794891"
-                className="block rounded-2xl bg-(--bg)/60 p-4 ring-1 ring-(--border) transition hover:ring-(--accent)"
-              >
-                <div className="text-xs font-semibold text-(--muted)">PHONE</div>
-                <div className="mt-1 font-semibold text-(--text)">
-                  0762794891
-                </div>
-              </a>
+              {/* Body */}
+              <div className="space-y-5 text-(--muted) leading-[1.8] text-base">
+                <p>
+                  I'm a Fullstack JavaScript student at IT-Högskolan in Stockholm.
+                  Driven by curiosity and a desire to continuously sharpen my skills
+                  while contributing meaningfully to a team.
+                </p>
+                <p>
+                  I value calm focus — sitting with my coffee, refining details,
+                  thinking carefully through problems, and building structured,
+                  user-friendly solutions that support real business goals.
+                </p>
+              </div>
 
-              <div className="rounded-2xl bg-(--bg)/60 p-4 ring-1 ring-(--border)">
-                <div className="text-xs font-semibold text-(--muted)">LOCATION</div>
-                <div className="mt-1 font-semibold text-(--text)">
-                  Stockholm
+              {/* Divider */}
+              <div className="h-px w-full bg-(--border)" />
+
+              {/* LIA Card */}
+              <div className="space-y-5">
+                <p className="text-sm font-semibold uppercase tracking-[0.15em] text-(--text)">
+                  Open to internship (LIA)
+                </p>
+
+                <div className="grid grid-cols-2 gap-4">
+                  {[
+                    { label: "LIA 1", period: "Autumn 2026", weeks: "Week 25–42" },
+                    { label: "LIA 2", period: "Spring 2027", weeks: "Week 2–21" },
+                  ].map((lia) => (
+                    <div
+                      key={lia.label}
+                      className="rounded-xl border border-(--border) bg-(--card) px-5 py-4 space-y-1"
+                    >
+                      <span className="text-xs font-semibold uppercase tracking-[0.15em] text-(--accent)">
+                        {lia.label}
+                      </span>
+                      <p className="text-sm font-semibold text-(--text)">
+                        {lia.period}
+                      </p>
+                      <p className="text-xs text-(--muted)">{lia.weeks}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
+
             </div>
+
+            {/* RIGHT — Image */}
+            <div className="relative aspect-3/4 overflow-hidden rounded-2xl">
+              <Image
+                src="/images/coffee.jpg"
+                alt="Focused coding session"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent" />
+            </div>
+
           </div>
+
         </div>
       </Container>
     </div>
