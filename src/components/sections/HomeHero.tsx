@@ -118,12 +118,15 @@ export default function HomeHero() {
 
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
 
-                <button
-                  onClick={() => scrollTo("about")}
-                  className="inline-flex items-center justify-center rounded-full border border-(--border) bg-(--card) px-7 py-3 text-sm font-medium text-(--text) hover:border-(--accent) transition-all duration-200"
-                >
-                  Resume
-                </button>
+              <a
+  href="/cv/meaza-efrem-cv.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-flex items-center justify-center rounded-full border border-(--border) bg-(--card) px-7 py-3 text-sm font-medium text-(--text) hover:border-(--accent) hover:text-(--accent) transition-all duration-200"
+>
+  Resume
+</a>
+
               </div>
 
             </motion.div>
