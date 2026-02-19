@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const items = [
   { id: "home", label: "HOME" },
   { id: "projects", label: "PROJECTS" },
-  { id: "about", label: "ABOUT / CONTACT" },
+  { id: "about", label: "ABOUT" },
 ];
 
 export default function SideNav() {
