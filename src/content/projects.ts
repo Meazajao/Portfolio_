@@ -48,16 +48,6 @@ export type Project = {
     },
   
     {
-      title: "Faith & Fun",
-      description:
-        "A visually engaging website built with React, focusing on playful UI, interaction and responsive design.",
-      tools: ["React", "JavaScript"],
-      image: "/images/projects/faith-and-fun.png",
-      live: "https://faith-and-fun.vercel.app/",
-      repo: "",
-    },
-  
-    {
       title: "Steam Wrecked",
       description:
         "A creative React project demonstrating component logic, layout structure and modern deployment workflow.",
@@ -76,17 +66,7 @@ export type Project = {
       live: "https://australia-zoo-five.vercel.app/",
       repo: "",
     },
-  
-    {
-      title: "Shopping List",
-      description:
-        "A simple but structured React application with TypeScript, demonstrating state handling and clean UI logic.",
-      tools: ["React", "TypeScript"],
-      image: "/images/projects/shopping-list.png",
-      live: "https://shopping-list-app-six-eta.vercel.app/",
-      repo: "https://github.com/Meazajao/Shopping-list-app",
-    },
-  
+
     {
       title: "E-handel (laboration)",
       description:
@@ -105,6 +85,15 @@ export type Project = {
       image: "/images/projects/parl-pryl.png",
       live: "https://p-rl-pryl.vercel.app/",
       repo: "https://github.com/Meazajao/P-rl-Pryl",
+    },
+    {
+      title: "Shopping List",
+      description:
+        "A simple but structured React application with TypeScript, demonstrating state handling and clean UI logic.",
+      tools: ["React", "TypeScript"],
+      image: "/images/projects/shopping-list.png",
+      live: "https://shopping-list-app-six-eta.vercel.app/",
+      repo: "https://github.com/Meazajao/Shopping-list-app",
     },
   
     {
