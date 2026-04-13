@@ -52,7 +52,7 @@ export default function AboutContactSection() {
 
                 <div className="grid grid-cols-2 gap-4">
                   {[
-                    { label: "LIA 1", period: "Autumn 2026", weeks: "Week 25–42" },
+                    { label: "LIA 1", period: "Autumn 2026", weeks: "Week 35–42" },
                     { label: "LIA 2", period: "Spring 2027", weeks: "Week 2–21" },
                   ].map((lia) => (
                     <div
