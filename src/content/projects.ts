@@ -10,6 +10,24 @@ export type Project = {
   
   export const projects: Project[] = [
     {
+      title: "Fastighet System",
+      description:
+        "A fullstack property management system with authentication, real-time communication, role-based access, and database integration. Built to streamline issue reporting and property administration.",
+      tools: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "Prisma",
+        "Socket.io",
+        "Tailwind CSS",
+      ],
+      image: "/images/projects/fastighet.png",
+      live: "https://fastighet-system.vercel.app/login",
+      repo: "https://github.com/Meazajao/fastighet-system",
+    },
+    {
       title: "E-anmälan",
       description:
         "A fullstack application with authentication, admin flow and database integration. Built to manage registrations securely and efficiently.",
